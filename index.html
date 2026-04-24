@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', -apple-system, sans-serif; background: #f0efe8; }
+
+.header { padding: 1rem 1rem 0.75rem; background: white; border-bottom: 1px solid #e0ddd6; }
+.header h1 { font-size: 17px; font-weight: 600; color: #1a1a18; }
+.header p { font-size: 12px; color: #888; margin-top: 2px; margin-bottom: 10px; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; }
+.leg { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #666; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; max-width: 400px; margin: 0 auto; }
+.gap { grid-column: 1 / -1; height: 14px; }
+
+.cuve {
+  border-radius: 12px; border: 1.5px solid #ccc; background: #eee;
+  padding: 10px 10px 10px; cursor: pointer; min-height: 96px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pastille {
+  position: absolute; top: 8px; left: 8px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(0,0,0,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: rgba(0,0,0,0.5);
+  line-height: 1;
+}
+
+.cuve-bottom { margin-top: auto; }
+.cuve .pct { font-size: 22px; font-weight: 700; text-align: right; }
+.cuve .bar-wrap { width: 100%; height: 4px; background: rgba(0,0,0,0.08); border-radius: 2px; margin: 5px 0 4px; }
+.cuve .bar-fill { height: 100%; border-radius: 2px; }
+.cuve .vin { font-size: 11px; font-weight: 500; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.full  { background: #eaf3de; border-color: #97c459; }
+.full .pct { color: #3b6d11; }
+.full .bar-fill { background: #639922; }
+.full .pastille { background: rgba(59,109,17,0.15); color: #3b6d11; }
+
+.mid   { background: #e6f1fb; border-color: #85b7eb; }
+.mid .pct { color: #0c447c; }
+.mid .bar-fill { background: #378add; }
+.mid .pastille { background: rgba(12,68,124,0.15); color: #0c447c; }
+
+.low   { background: #faeeda; border-color: #e0981e; }
+.low .pct { color: #633806; }
+.low .bar-fill { background: #ba7517; }
+.low .pastille { background: rgba(99,56,6,0.15); color: #633806; }
+
+.empty { background: #eeede6; border-color: #bbb; }
+.empty .pct { color: #888; }
+.empty .bar-fill { background: #aaa; }
+.empty .pastille { background: rgba(0,0,0,0.08); color: #888; }
+
+.overlay { display: none; position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.4); z-index: 10; }
+.overlay.on { display: block; }
+.sheet {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: white; border-radius: 16px 16px 0 0;
+  padding: 16px 20px 44px; max-height: 85vh; overflow-y: auto;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+}
+.handle { width: 36px; height: 4px; background: #ddd; border-radius: 2px; margin: 0 auto 16px; }
+.sheet-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.sheet h2 { font-size: 20px; font-weight: 700; color: #1a1a18; }
+.close-btn { font-size: 22px; color: #aaa; cursor: pointer; background: none; border: none; padding: 0; line-height: 1; font-family: inherit; }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; margin-bottom: 16px; }
+
+.row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 0.5px solid #eee; font-size: 14px; }
+.row:last-child { border: none; }
+.row span:first-child { color: #999; }
+.row span:last-child { font-weight: 500; color: #1a1a18; }
+.bigbar { width: 100%; height: 7px; background: #eee; border-radius: 4px; margin: 4px 0 14px; }
+.bigbar-fill { height: 100%; border-radius: 4px; }
+
+.btn { width: 100%; margin-top: 14px; padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', -apple-system, sans-serif; border: 1px solid #ddd; background: #f0efe8; color: #1a1a18; }
+.btn-save { background: #1a1a18; color: white; border: none; margin-top: 20px; }
+
+.edit-row { padding: 9px 0; border-bottom: 0.5px solid #eee; }
+.edit-row label { display: block; font-size: 12px; color: #999; margin-bottom: 5px; font-weight: 500; }
+.edit-row input, .edit-row select {
+  width: 100%; padding: 9px 10px; border: 1px solid #ddd;
+  border-radius: 8px; font-size: 15px; background: #fafaf8;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  color: #1a1a18; -webkit-appearance: none;
+}
+.range-wrap { display: flex; align-items: center; gap: 10px; }
+.range-wrap input[type=range] { flex: 1; accent-color: #378add; }
+.range-wrap span { font-size: 14px; font-weight: 600; min-width: 40px; text-align: right; color: #1a1a18; }
+.hint { font-size: 11px; background: #faeeda; color: #854f0b; padding: 6px 10px; border-radius: 6px; margin-bottom: 14px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Cave - Plan des cuves</h1>
+  <p>Toucher une cuve pour voir le detail</p>
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:#639922"></div>plus de 75%</div>
+    <div class="leg"><div class="leg-dot" style="background:#378add"></div>40 a 75%</div>
+    <div class="leg"><div class="leg-dot" style="background:#ba7517"></div>moins de 40%</div>
+    <div class="leg"><div class="leg-dot" style="background:#bbb"></div>vide</div>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sheet-header">
+      <h2 id="pop-title"></h2>
+      <button class="close-btn" id="close-btn">x</button>
+    </div>
+    <div class="badge" id="pop-badge"></div>
+    <div id="pop-body"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [
+  {n:1,  pct:92, vin:"Merlot 2022",      temp:14.2, so2:28, ph:3.45, statut:"Elevage"},
+  {n:2,  pct:78, vin:"Cabernet 2023",    temp:13.8, so2:32, ph:3.38, statut:"Fermentation"},
+  {n:3,  pct:55, vin:"Syrah 2023",       temp:14.0, so2:25, ph:3.52, statut:"Elevage"},
+  {n:4,  pct:0,  vin:"Vide",            temp:0,    so2:0,  ph:0,    statut:"Vide"},
+  {n:5,  pct:88, vin:"Grenache 2022",    temp:14.5, so2:30, ph:3.40, statut:"Elevage"},
+  {n:6,  pct:62, vin:"Merlot 2023",      temp:13.5, so2:35, ph:3.48, statut:"Fermentation"},
+  {n:7,  pct:35, vin:"Rose 2024",        temp:12.8, so2:22, ph:3.55, statut:"Soutirage"},
+  {n:8,  pct:81, vin:"Cabernet 2022",    temp:14.1, so2:27, ph:3.42, statut:"Elevage"},
+  {n:9,  pct:0,  vin:"Vide",            temp:0,    so2:0,  ph:0,    statut:"Vide"},
+  {n:10, pct:74, vin:"Syrah 2022",       temp:14.3, so2:29, ph:3.50, statut:"Elevage"},
+  {n:11, pct:28, vin:"Viognier 2024",    temp:12.5, so2:20, ph:3.30, statut:"Attention"},
+  {n:12, pct:95, vin:"Mourvedre 2022",   temp:14.4, so2:31, ph:3.44, statut:"Elevage"},
+  {n:13, pct:60, vin:"Grenache 2023",    temp:13.9, so2:33, ph:3.47, statut:"Fermentation"},
+  {n:14, pct:0,  vin:"Vide",            temp:0,    so2:0,  ph:0,    statut:"Vide"},
+  {n:15, pct:82, vin:"Blend 2022",       temp:14.2, so2:28, ph:3.46, statut:"Elevage"},
+  {n:16, pct:43, vin:"Blanc 2024",       temp:12.2, so2:18, ph:3.28, statut:"Fermentation"}
+];
+
+var STATUTS = ["Elevage","Fermentation","Soutirage","Attention","Vide","Nettoyage"];
+
+function load() {
+  try {
+    var s = localStorage.getItem("cv");
+    if (s) { var d = JSON.parse(s); if (d && d.length === 16) return d; }
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(DATA));
+}
+function save() {
+  try { localStorage.setItem("cv", JSON.stringify(cuves)); } catch(e) {}
+}
+
+var cuves = load();
+
+function colorClass(p) {
+  if (p === 0) return "empty";
+  if (p >= 75) return "full";
+  if (p >= 40) return "mid";
+  return "low";
+}
+function barCol(p) {
+  if (p >= 75) return "#639922";
+  if (p >= 40) return "#378add";
+  if (p > 0)  return "#ba7517";
+  return "#aaa";
+}
+function badgeCss(p) {
+  if (p === 0) return "background:#ddd;color:#666;";
+  if (p >= 75) return "background:#c0dd97;color:#3b6d11;";
+  if (p >= 40) return "background:#b5d4f4;color:#0c447c;";
+  return "background:#fac775;color:#633806;";
+}
+
+function buildGrid() {
+  var g = document.getElementById("grid");
+  g.innerHTML = "";
+  for (var i = 0; i < cuves.length; i++) {
+    if (i === 8) {
+      var gap = document.createElement("div");
+      gap.className = "gap";
+      g.appendChild(gap);
+    }
+    var c = cuves[i];
+    var div = document.createElement("div");
+    div.className = "cuve " + colorClass(c.pct);
+    div.innerHTML =
+      '<div class="pastille">' + c.n + '</div>' +
+      '<div class="cuve-bottom">' +
+        '<div class="pct">' + c.pct + ' %</div>' +
+        '<div class="bar-wrap"><div class="bar-fill" style="width:' + c.pct + '%;background:' + barCol(c.pct) + '"></div></div>' +
+        '<div class="vin">' + c.vin + '</div>' +
+      '</div>';
+    (function(cuve) {
+      div.addEventListener("click", function() { showRead(cuve); });
+    })(c);
+    g.appendChild(div);
+  }
+}
+
+function showRead(c) {
+  document.getElementById("pop-title").textContent = "Cuve " + c.n;
+  var b = document.getElementById("pop-badge");
+  b.textContent = c.statut;
+  b.style.cssText = badgeCss(c.pct);
+  var html =
+    '<div class="row"><span>Vin</span><span>' + c.vin + '</span></div>' +
+    '<div class="row"><span>Remplissage</span><span>' + c.pct + ' %</span></div>' +
+    '<div class="bigbar"><div class="bigbar-fill" style="width:' + c.pct + '%;background:' + barCol(c.pct) + '"></div></div>';
+  if (c.pct > 0) {
+    html +=
+      '<div class="row"><span>Temperature</span><span>' + c.temp + ' C</span></div>' +
+      '<div class="row"><span>SO2 libre</span><span>' + c.so2 + ' mg/L</span></div>' +
+      '<div class="row"><span>pH</span><span>' + c.ph + '</span></div>';
+  }
+  html += '<button class="btn" id="btn-edit">Modifier cette cuve</button>';
+  document.getElementById("pop-body").innerHTML = html;
+  document.getElementById("btn-edit").addEventListener("click", function() { showEdit(c); });
+  openSheet();
+}
+
+function showEdit(c) {
+  document.getElementById("pop-badge").textContent = "Modification";
+  document.getElementById("pop-badge").style.cssText = "background:#e6f1fb;color:#0c447c;";
+  var opts = "";
+  for (var i = 0; i < STATUTS.length; i++) {
+    opts += '<option' + (STATUTS[i] === c.statut ? " selected" : "") + '>' + STATUTS[i] + '</option>';
+  }
+  document.getElementById("pop-body").innerHTML =
+    '<div class="hint">Modifiez puis appuyez sur Enregistrer</div>' +
+    '<div class="edit-row"><label>Vin / contenu</label><input type="text" id="e-vin" value="' + c.vin + '"></div>' +
+    '<div class="edit-row"><label>Remplissage</label><div class="range-wrap"><input type="range" id="e-pct" min="0" max="100" step="1" value="' + c.pct + '"><span id="e-pct-v">' + c.pct + ' %</span></div></div>' +
+    '<div class="edit-row"><label>Temperature (C)</label><input type="number" id="e-temp" step="0.1" value="' + c.temp + '"></div>' +
+    '<div class="edit-row"><label>SO2 libre (mg/L)</label><input type="number" id="e-so2" step="1" value="' + c.so2 + '"></div>' +
+    '<div class="edit-row"><label>pH</label><input type="number" id="e-ph" step="0.01" value="' + c.ph + '"></div>' +
+    '<div class="edit-row"><label>Statut</label><select id="e-stat">' + opts + '</select></div>' +
+    '<button class="btn btn-save" id="btn-save">Enregistrer</button>';
+  document.getElementById("e-pct").addEventListener("input", function() {
+    document.getElementById("e-pct-v").textContent = this.value + " %";
+  });
+  document.getElementById("btn-save").addEventListener("click", function() {
+    c.pct    = parseInt(document.getElementById("e-pct").value, 10);
+    c.vin    = document.getElementById("e-vin").value;
+    c.temp   = parseFloat(document.getElementById("e-temp").value);
+    c.so2    = parseInt(document.getElementById("e-so2").value, 10);
+    c.ph     = parseFloat(document.getElementById("e-ph").value);
+    c.statut = document.getElementById("e-stat").value;
+    save();
+    closeSheet();
+    buildGrid();
+  });
+}
+
+function openSheet() { document.getElementById("overlay").className = "overlay on"; }
+function closeSheet() { document.getElementById("overlay").className = "overlay"; }
+
+document.getElementById("overlay").addEventListener("click", function(e) {
+  if (e.target === this) closeSheet();
+});
+document.getElementById("close-btn").addEventListener("click", closeSheet);
+
+buildGrid();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Cave</title>
+<title>Cuves</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -105,7 +105,7 @@ body { font-family: 'DM Sans', -apple-system, sans-serif; background: #f0efe8; }
 <body>
 
 <div class="header">
-  <h1>Cave - Plan des cuves</h1>
+  <h1>Suivi des cuves</h1>
   <p>Toucher une cuve pour voir le détail</p>
   <div class="legend">
     <div class="leg"><div class="leg-dot" style="background:#639922"></div>plus de 75%</div>
@@ -131,22 +131,22 @@ body { font-family: 'DM Sans', -apple-system, sans-serif; background: #f0efe8; }
 
 <script>
 var DATA = [
-  {n:1,  pct:92, vin:"Merlot 2022",      temp:14.2, so2:28, ph:3.45, statut:"Elevage"},
-  {n:2,  pct:78, vin:"Cabernet 2023",    temp:13.8, so2:32, ph:3.38, statut:"Fermentation"},
-  {n:3,  pct:55, vin:"Syrah 2023",       temp:14.0, so2:25, ph:3.52, statut:"Elevage"},
+  {n:1,  pct:92, vin:"Gros Manseng 2022",      temp:14.2, so2:28, ph:3.45, statut:"Elevage"},
+  {n:2,  pct:78, vin:"Gros Manseng 2023",    temp:13.8, so2:32, ph:3.38, statut:"Fermentation"},
+  {n:3,  pct:55, vin:"Cabernet-Sauvignon 2024",       temp:14.0, so2:25, ph:3.52, statut:"Elevage"},
   {n:4,  pct:0,  vin:"Vide",            temp:0,    so2:0,  ph:0,    statut:"Vide"},
-  {n:5,  pct:88, vin:"Grenache 2022",    temp:14.5, so2:30, ph:3.40, statut:"Elevage"},
-  {n:6,  pct:62, vin:"Merlot 2023",      temp:13.5, so2:35, ph:3.48, statut:"Fermentation"},
-  {n:7,  pct:35, vin:"Rose 2024",        temp:12.8, so2:22, ph:3.55, statut:"Soutirage"},
-  {n:8,  pct:81, vin:"Cabernet 2022",    temp:14.1, so2:27, ph:3.42, statut:"Elevage"},
+  {n:5,  pct:88, vin:"Ugni-Blanc 2024",    temp:14.5, so2:30, ph:3.40, statut:"Elevage"},
+  {n:6,  pct:62, vin:"Cabernet-Sauvignon 2023",      temp:13.5, so2:35, ph:3.48, statut:"Fermentation"},
+  {n:7,  pct:35, vin:"Colombard 2024",        temp:12.8, so2:22, ph:3.55, statut:"Soutirage"},
+  {n:8,  pct:81, vin:"Petit Manseng 2022",    temp:14.1, so2:27, ph:3.42, statut:"Elevage"},
   {n:9,  pct:0,  vin:"Vide",            temp:0,    so2:0,  ph:0,    statut:"Vide"},
-  {n:10, pct:74, vin:"Syrah 2022",       temp:14.3, so2:29, ph:3.50, statut:"Elevage"},
-  {n:11, pct:28, vin:"Viognier 2024",    temp:12.5, so2:20, ph:3.30, statut:"Attention"},
-  {n:12, pct:95, vin:"Mourvedre 2022",   temp:14.4, so2:31, ph:3.44, statut:"Elevage"},
-  {n:13, pct:60, vin:"Grenache 2023",    temp:13.9, so2:33, ph:3.47, statut:"Fermentation"},
+  {n:10, pct:74, vin:"Cabernet-Sauvignon 2022",       temp:14.3, so2:29, ph:3.50, statut:"Elevage"},
+  {n:11, pct:28, vin:"Petit Manseng 2024",    temp:12.5, so2:20, ph:3.30, statut:"Attention"},
+  {n:12, pct:95, vin:"Colombard 2022",   temp:14.4, so2:31, ph:3.44, statut:"Elevage"},
+  {n:13, pct:60, vin:"Colombard 2023",    temp:13.9, so2:33, ph:3.47, statut:"Fermentation"},
   {n:14, pct:0,  vin:"Vide",            temp:0,    so2:0,  ph:0,    statut:"Vide"},
-  {n:15, pct:82, vin:"Blend 2022",       temp:14.2, so2:28, ph:3.46, statut:"Elevage"},
-  {n:16, pct:43, vin:"Blanc 2024",       temp:12.2, so2:18, ph:3.28, statut:"Fermentation"}
+  {n:15, pct:82, vin:"Petit Manseng 2023",       temp:14.2, so2:28, ph:3.46, statut:"Elevage"},
+  {n:16, pct:43, vin:"Gros Manseng 2024",       temp:12.2, so2:18, ph:3.28, statut:"Fermentation"}
 ];
 
 var STATUTS = ["Elevage","Fermentation","Soutirage","Attention","Vide","Nettoyage"];
